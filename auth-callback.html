@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>KStyle</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           background: #FBF7FC; color: #1C1B1F; text-align: center; }
+    main { padding: 32px 24px; max-width: 420px; }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    p { font-size: 15px; line-height: 1.5; color: #555; margin: 0 0 28px; }
+    a.btn { display: block; padding: 16px; border-radius: 14px; background: #7B5CC4; color: #fff;
+            font-size: 17px; font-weight: 700; text-decoration: none; }
+    small { display: block; margin-top: 20px; color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>KStyle</h1>
+    <p>Devam etmek için uygulamayı aç.<br>Tap the button to continue in the app.</p>
+    <a class="btn" id="open" href="com.kstyle.app://login-callback">Uygulamada Aç / Open App</a>
+    <small>Uygulama açılmazsa bu sayfayı iPhone'unda, KStyle'ın yüklü olduğu cihazda aç.</small>
+  </main>
+  <script>
+    // Supabase'in eklediği parametreleri (?code=... veya #access_token=...) uygulama linkine aynen taşı
+    var target = "com.kstyle.app://login-callback" + window.location.search + window.location.hash;
+    document.getElementById("open").href = target;
+    window.location.replace(target); // izin veren tarayıcılarda otomatik açılır
+  </script>
+</body>
+</html>
